@@ -1,0 +1,36 @@
+@startuml Diagrama de Casos de Uso - Rede de Cinemas
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Funcionário /\nAdministrador" as Admin
+actor "Espectador" as Esp
+
+rectangle "Sistema de Rede de Cinemas" {
+
+  usecase "Cadastrar Cinema"              as UC01
+  usecase "Cadastrar Filme"               as UC02
+  usecase "Cadastrar Sessão"              as UC03
+  usecase "Registrar Público da Sessão"  as UC04
+  usecase "Consultar Público por Sessão" as UC05
+  usecase "Consultar Público por Filme"  as UC06
+  usecase "Consultar Público por Cinema" as UC07
+  usecase "Consultar Filmes em Cartaz"   as UC08
+  usecase "Consultar Detalhes do Filme"  as UC09
+
+}
+
+Admin --> UC01
+Admin --> UC02
+Admin --> UC03
+Admin --> UC04
+Admin --> UC05
+Admin --> UC06
+Admin --> UC07
+Admin --> UC08
+Admin --> UC09
+
+Esp --> UC08
+Esp --> UC09
+
+@enduml

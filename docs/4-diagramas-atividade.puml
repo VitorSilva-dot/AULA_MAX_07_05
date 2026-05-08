@@ -1,0 +1,82 @@
+@startuml Atividade - Cadastrar Sessão
+
+title Atividade: Cadastrar Sessão
+
+start
+
+:Funcionário informa cinema, filme,\ndata/hora e sala;
+
+if (Cinema existe?) then (não)
+  :Exibir mensagem de erro;
+  stop
+endif
+
+if (Filme existe?) then (não)
+  :Exibir mensagem de erro;
+  stop
+endif
+
+if (Sala disponível no horário?) then (não)
+  :Exibir mensagem de conflito de horário;
+  stop
+endif
+
+if (Intervalo mínimo de 15min respeitado?) then (não)
+  :Exibir aviso de intervalo insuficiente;
+  stop
+endif
+
+:Registrar sessão no banco de dados;
+:Exibir confirmação de cadastro;
+
+stop
+
+@enduml
+
+@startuml Atividade - Registrar Público da Sessão
+
+title Atividade: Registrar Público da Sessão
+
+start
+
+:Funcionário seleciona a sessão;
+
+if (Sessão existe?) then (não)
+  :Exibir mensagem de erro;
+  stop
+endif
+
+:Funcionário informa a data e o número de espectadores;
+
+if (Público informado > capacidade do cinema?) then (sim)
+  :Exibir erro: capacidade excedida;
+  stop
+endif
+
+:Registrar público no banco de dados;
+:Exibir confirmação do registro;
+
+stop
+
+@enduml
+
+@startuml Atividade - Consultar Público por Cinema
+
+title Atividade: Consultar Público por Cinema
+
+start
+
+:Funcionário seleciona o cinema;
+
+if (Cinema existe?) then (não)
+  :Exibir mensagem de erro;
+  stop
+endif
+
+:Buscar todas as sessões do cinema;
+:Somar público de todos os registros das sessões;
+:Exibir total de público do cinema;
+
+stop
+
+@enduml

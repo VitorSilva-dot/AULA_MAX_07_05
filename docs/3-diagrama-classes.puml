@@ -1,0 +1,147 @@
+@startuml Diagrama de Classes - Rede de Cinemas
+
+skinparam classAttributeIconSize 0
+
+' Entidades do domínio
+class Cinema {
+  id: int
+  nome: str
+  cidade: str
+  estado: str
+  endereco: str
+  capacidade: int
+}
+
+class Filme {
+  id: int
+  titulo: str
+  duracao_minutos: int
+  genero: str
+  diretor: str
+  elenco: str
+}
+
+class Sessao {
+  id: int
+  cinema_id: int
+  filme_id: int
+  data_hora: str
+  sala: str
+}
+
+class RegistroPublico {
+  id: int
+  sessao_id: int
+  data: str
+  publico: int
+}
+
+' Camadas arquiteturais
+class AppView {
+  +mostrar_menu()
+  +mostrar_mensagem(msg)
+  +obter_dados_cinema()
+  +mostrar_cinemas(cinemas)
+  +obter_dados_filme()
+  +mostrar_filmes(filmes)
+  +obter_dados_sessao(cinemas, filmes)
+  +mostrar_sessoes(sessoes)
+  +obter_dados_registro_publico(sessoes)
+  +mostrar_total_publico(total, contexto)
+}
+
+class CinemaController {
+  +cadastrar()
+  +listar()
+}
+
+class FilmeController {
+  +cadastrar()
+  +listar()
+  +detalhar()
+}
+
+class SessaoController {
+  +cadastrar()
+  +listar()
+  +registrar_publico()
+  +consultar_publico()
+  +filmes_em_cartaz()
+}
+
+class CinemaService {
+  +cadastrar_cinema(...)
+  +listar_cinemas(): List
+  +buscar_cinema(id)
+}
+
+class FilmeService {
+  +cadastrar_filme(...)
+  +listar_filmes(): List
+  +buscar_filme(id)
+}
+
+class SessaoService {
+  +cadastrar_sessao(...)
+  +listar_sessoes(): List
+  +registrar_publico(...)
+  +total_por_sessao(id)
+  +total_por_filme(id)
+  +total_por_cinema(id)
+}
+
+class CinemaRepository {
+  +salvar(cinema)
+  +listar(): List
+  +buscar_por_id(id)
+}
+
+class FilmeRepository {
+  +salvar(filme)
+  +listar(): List
+  +buscar_por_id(id)
+}
+
+class SessaoRepository {
+  +salvar(sessao)
+  +listar(): List
+  +buscar_por_id(id)
+  +existe_conflito(...)
+}
+
+class RegistroPublicoRepository {
+  +salvar(registro)
+  +total_por_sessao(id)
+  +total_por_filme(id)
+  +total_por_cinema(id)
+}
+
+' Relacionamentos entre camadas
+AppView --> CinemaController
+AppView --> FilmeController
+AppView --> SessaoController
+
+CinemaController --> CinemaService
+FilmeController  --> FilmeService
+SessaoController --> SessaoService
+SessaoController --> CinemaService
+SessaoController --> FilmeService
+
+CinemaService --> CinemaRepository
+FilmeService  --> FilmeRepository
+SessaoService --> SessaoRepository
+SessaoService --> RegistroPublicoRepository
+SessaoService --> CinemaRepository
+SessaoService --> FilmeRepository
+
+CinemaRepository        --> Cinema
+FilmeRepository         --> Filme
+SessaoRepository        --> Sessao
+RegistroPublicoRepository --> RegistroPublico
+
+' Relacionamentos do domínio
+Cinema "1" o-- "0..*" Sessao         : realiza >
+Filme  "1" o-- "0..*" Sessao         : é exibido em >
+Sessao "1" *-- "0..*" RegistroPublico : possui >
+
+@enduml
